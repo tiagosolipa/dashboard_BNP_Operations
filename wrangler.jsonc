@@ -1,0 +1,16 @@
+{
+  // Static-assets-only Worker: everything in ./public is served as-is,
+  // there is no build step and no server-side code.
+  //
+  // Deploy with:  npx wrangler deploy
+  // Preview with: npx wrangler dev
+  //
+  // "name" must match the existing Worker so a deploy updates the live
+  // demo at https://dashboardbnpoperations.tiagosolipa.workers.dev/
+  // rather than creating a second one.
+  "name": "dashboardbnpoperations",
+  "compatibility_date": "2026-08-25",
+  "assets": {
+    "directory": "./public"
+  }
+}
