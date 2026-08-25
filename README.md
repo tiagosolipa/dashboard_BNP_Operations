@@ -41,13 +41,47 @@ Detailed feature documentation is available in the [`docs/`](docs/) folder:
 | 6 | [Notification System](docs/06-notification-system.md) | Bell icon, dropdown, toast pop-ups, all 7 alert types, and deduplication |
 | 7 | [Risk Score Methodology](docs/07-risk-score-methodology.md) | Risk score formula, components, thresholds, examples, and dynamic recalculation |
 
-## 📂 How to Run Locally
+## 📂 Project Structure
 
-1. Download the ZIP file of this repository (via the green **Code** button above).
-2. Extract the files.
-3. Open `index.html` in any web browser.
+```
+public/              Everything served to the browser — no build step
+  index.html         Page shell: header, filter bar, KPI cards, tables, modal
+  css/styles.css     All styling (design tokens, layout, components)
+  js/data.js         Synthetic transaction generator (seeded, deterministic per day)
+  js/dashboard.js    State, filtering, KPIs, alert monitor, register, modal
+  js/notifications.js Bell icon, dropdown, toasts — polls every 60s
+docs/                Feature documentation (see table above)
+wrangler.jsonc       Cloudflare Workers deploy config
+```
+
+Scripts load in order — `data.js` defines the dataset, `dashboard.js` renders it,
+`notifications.js` layers alerting on top.
+
+## ▶️ Running Locally
+
+Clone the repo, then either open the file directly or serve it:
+
+```bash
+git clone https://github.com/tiagosolipa/dashboard_BNP_Operations.git
+cd dashboard_BNP_Operations
+```
+
+- **Quickest:** open `public/index.html` in any browser.
+- **Recommended:** serve it, which avoids `file://` quirks:
+  ```bash
+  npx serve public          # or: python -m http.server -d public 8000
+  ```
+
+## 🚀 Deploying
+
+The live demo runs as a static-assets Cloudflare Worker:
+
+```bash
+npx wrangler deploy
+```
 
 ## Tech Stack
 
-- JavaScript · Python · CSS · HTML
+- Vanilla JavaScript · CSS · HTML — no framework, no build step, no dependencies
+- Hosted on Cloudflare Workers
 - Built with AI-assisted development using Google Antigravity
